@@ -169,8 +169,12 @@ def main() -> int:
     # ---------- 4. 提交与推送 ----------
     say("\n[4/4] 提交并推送…")
     stamp = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
-    message = f"更新语料：{stamp}（新增 {new_count} 篇）" if new_count else f"更新语料：{stamp}"
-    body = f"自动更新：抓取 {new_count} 篇新文章并重新生成脱敏版本。"
+    if new_count:
+        message = f"更新语料：{stamp}（新增 {new_count} 篇）"
+        body = f"自动更新：抓取 {new_count} 篇新文章并重新生成脱敏版本。"
+    else:
+        message = f"更新文档与脚本：{stamp}"
+        body = "自动更新：本次无新增语料，仅提交代码或文档改动。"
     proc = git("commit", "-m", message, "-m", body)
     if proc.returncode != 0:
         say("[错误] 提交失败：")
